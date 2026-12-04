@@ -1,0 +1,181 @@
+
+<!-- =========================================
+     MINECRAFT SKILLS INVENTORY
+========================================= -->
+
+<div class="mc-panel inv" appReveal>
+
+  <!-- Inventory header -->
+
+  <div class="inv__top">
+
+    <h3 class="mc-panel__title">
+
+      Skills Inventory
+
+      <span class="inv__count">
+        ({{ total }} items)
+      </span>
+
+    </h3>
+
+    <button
+      type="button"
+      class="mc-btn mc-btn--sm"
+      (click)="hide(); list.set(!list())"
+      [attr.aria-pressed]="list()"
+    >
+
+      {{ list() ? 'Inventory view' : 'List view' }}
+
+    </button>
+
+  </div>
+
+
+  <!-- Inventory grid mode -->
+
+  @if (!list()) {
+
+    <div class="inv__rows">
+
+      @for (g of groups; track g.name) {
+
+        <div class="inv__row">
+
+          <!-- Skill category -->
+
+          <p class="inv__label">
+            {{ g.name }}
+          </p>
+
+
+          <!-- Minecraft inventory slots -->
+
+          <ul class="inv__slots">
+
+            @for (s of g.items; track s.name) {
+
+              <li>
+
+                <button
+                  type="button"
+                  class="mc-slot inv__slot"
+                  [attr.aria-label]="s.name + ', ' + g.name"
+                  (mouseenter)="show($event, s, g)"
+                  (mousemove)="show($event, s, g)"
+                  (mouseleave)="hide()"
+                  (focus)="show($event, s, g)"
+                  (blur)="hide()"
+                  (click)="show($event, s, g)"
+                  (keydown.escape)="hide()"
+                >
+
+                  <app-sprite
+                    [name]="g.icon"
+                    [tint]="s.color"
+                    [size]="32"
+                  />
+
+                </button>
+
+              </li>
+
+            }
+
+
+            <!-- Empty Minecraft slots -->
+
+            @for (e of g.empty; track $index) {
+
+              <li aria-hidden="true">
+
+                <span class="mc-slot inv__slot"></span>
+
+              </li>
+
+            }
+
+          </ul>
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- Inventory instructions -->
+
+    <p class="inv__hint">
+
+      Hover or tap an item to discover a skill.
+
+    </p>
+
+  } @else {
+
+
+    <!-- =====================================
+         PROFESSIONAL LIST VIEW
+    ====================================== -->
+
+    <dl class="inv__list">
+
+      @for (g of groups; track g.name) {
+
+        <div class="inv__list-row">
+
+          <dt>
+            {{ g.name }}
+          </dt>
+
+          <dd>
+
+            @for (s of g.items; track s.name; let last = $last) {
+
+              {{ s.name }}{{ last ? '' : ' · ' }}
+
+            }
+
+          </dd>
+
+        </div>
+
+      }
+
+    </dl>
+
+  }
+
+</div>
+
+
+<!-- =========================================
+     MINECRAFT SKILL TOOLTIP
+========================================= -->
+
+@if (hover(); as h) {
+
+  <div
+    class="mc-tooltip inv__tip"
+    [style.left.px]="h.x"
+    [style.top.px]="h.y"
+    role="tooltip"
+  >
+
+    <p class="inv__tip-name">
+      {{ h.skill.name }}
+    </p>
+
+    <p class="c-gray">
+      {{ h.group.name }}
+    </p>
+
+    <p class="inv__tip-id">
+      {{ id(h.skill) }}
+    </p>
+
+  </div>
+
+}

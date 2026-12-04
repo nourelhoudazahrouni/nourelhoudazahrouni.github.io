@@ -1,0 +1,289 @@
+
+<!-- =========================================
+     FEATURED PROJECTS
+========================================= -->
+
+<h3 class="builds__heading">
+  Featured Builds
+</h3>
+
+<div class="builds__featured">
+
+  @for (p of featured; track p.title; let i = $index) {
+
+    <article
+      class="mc-panel build build--featured"
+      appReveal
+      [revealDelay]="i * 100"
+    >
+
+      <ng-container
+        *ngTemplateOutlet="frame; context: { $implicit: p, size: 128 }"
+      />
+
+      <div class="build__body">
+
+        <ng-container
+          *ngTemplateOutlet="body; context: { $implicit: p }"
+        />
+
+      </div>
+
+    </article>
+
+  }
+
+</div>
+
+
+<!-- =========================================
+     OTHER PROJECTS
+========================================= -->
+
+<h3 class="builds__heading builds__heading--other">
+  Other Builds
+</h3>
+
+<div class="builds__grid">
+
+  @for (p of others; track p.title; let i = $index) {
+
+    <article
+      class="mc-panel build"
+      appReveal
+      [revealDelay]="i * 100"
+    >
+
+      <ng-container
+        *ngTemplateOutlet="frame; context: { $implicit: p, size: 80 }"
+      />
+
+      <div class="build__body">
+
+        <ng-container
+          *ngTemplateOutlet="body; context: { $implicit: p }"
+        />
+
+      </div>
+
+    </article>
+
+  }
+
+</div>
+
+
+<!-- =========================================
+     MINECRAFT ITEM FRAME
+========================================= -->
+
+<ng-template #frame let-p let-size="size">
+
+  <div
+    class="frame"
+    [class.frame--photo]="p.image"
+  >
+
+    <div class="frame__inner">
+
+      @if (p.image) {
+
+        <img
+          class="frame__photo"
+          [src]="p.image"
+          [alt]="p.title + ' screenshot'"
+          loading="lazy"
+        />
+
+      } @else {
+
+        <span
+          class="frame__item"
+          [class.frame__item--enchanted]="p.awards?.length"
+          [style.--mask]="mask(p)"
+        >
+
+          <app-sprite
+            [name]="p.icon"
+            [tint]="p.tint"
+            [size]="size"
+          />
+
+        </span>
+
+      }
+
+    </div>
+
+  </div>
+
+</ng-template>
+
+
+<!-- =========================================
+     PROJECT INFORMATION
+========================================= -->
+
+<ng-template #body let-p>
+
+  <!-- Project category and year -->
+
+  <p class="build__meta">
+
+    {{ p.type }} · {{ p.year }}
+
+    @if (p.status) {
+
+      <span class="build__status">
+        · {{ p.status }}
+      </span>
+
+    }
+
+  </p>
+
+
+  <!-- Project title -->
+
+  <h3
+    class="build__title"
+    [class.build__title--enchanted]="p.awards?.length"
+  >
+
+    {{ p.title }}
+
+  </h3>
+
+
+  <!-- Project description -->
+
+  <p class="build__summary">
+
+    {{ p.summary }}
+
+  </p>
+
+
+  <!-- Project features -->
+
+  @if (p.highlights.length) {
+
+    <p class="build__section-title">
+      Key Features
+    </p>
+
+    <ul class="build__points">
+
+      @for (point of p.highlights; track $index) {
+
+        <li>
+          {{ point }}
+        </li>
+
+      }
+
+    </ul>
+
+  }
+
+
+  <!-- Project achievements -->
+
+  @if (p.awards?.length) {
+
+    <ul class="build__awards">
+
+      @for (a of p.awards; track a) {
+
+        <li>
+
+          <app-sprite
+            name="trophy"
+            [size]="20"
+          />
+
+          {{ a }}
+
+        </li>
+
+      }
+
+    </ul>
+
+  }
+
+
+  <!-- Project footer -->
+
+  <div class="build__footer">
+
+    <!-- Technologies -->
+
+    @if (p.tech.length) {
+
+      <div class="build__technologies">
+
+        <p class="build__section-title">
+          Technologies Used
+        </p>
+
+        <ul class="chips">
+
+          @for (t of p.tech; track t) {
+
+            <li class="mc-chip">
+              {{ t }}
+            </li>
+
+          }
+
+        </ul>
+
+      </div>
+
+    }
+
+
+    <!-- Project links -->
+
+    @if (p.repoUrl || p.liveUrl) {
+
+      <div class="build__links">
+
+        @if (p.repoUrl) {
+
+          <a
+            class="mc-btn mc-btn--sm"
+            [href]="p.repoUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            View Source Code
+
+          </a>
+
+        }
+
+        @if (p.liveUrl) {
+
+          <a
+            class="mc-btn mc-btn--sm"
+            [href]="p.liveUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            Live Demo
+
+          </a>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+</ng-template>

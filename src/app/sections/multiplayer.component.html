@@ -1,0 +1,157 @@
+
+<!-- =========================================
+     MINECRAFT MULTIPLAYER CONTACT
+========================================= -->
+
+<div class="mp" appReveal>
+
+  <p class="mp__title sh">
+    Play Multiplayer
+  </p>
+
+  <p class="mp__subtitle">
+    Let's connect and build something together!
+  </p>
+
+
+  <!-- Minecraft server card -->
+
+  <div class="mp__list">
+
+    <a
+      class="server"
+      [href]="'mailto:' + profile.email + '?subject=Professional%20Opportunity'"
+      (click)="joined()"
+    >
+
+      <!-- Minecraft Alex avatar -->
+
+      <img
+        class="server__icon"
+        [src]="icon"
+        alt="Minecraft Alex avatar"
+        width="64"
+        height="64"
+      />
+
+
+      <!-- Personal information -->
+
+      <div class="server__info">
+
+        <p class="server__name">
+          {{ profile.name }}
+        </p>
+
+        <p class="server__motd">
+
+          <span class="c-green">
+            {{ profile.availability }}
+          </span>
+
+          <span class="c-gray">
+            · Graduating 2027
+          </span>
+
+        </p>
+
+        <p class="server__motd c-aqua">
+          {{ profile.email }}
+        </p>
+
+      </div>
+
+
+      <!-- Minecraft server status -->
+
+      <div class="server__status">
+
+        <span class="server__players c-gray">
+          1/1
+        </span>
+
+        <span
+          class="server__ping"
+          aria-label="Decorative server status"
+        >
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+
+      </div>
+
+    </a>
+
+  </div>
+
+
+  <!-- =====================================
+       MULTIPLAYER CONTACT BUTTONS
+  ====================================== -->
+
+  <div class="mp__buttons">
+
+    <!-- Send an email -->
+
+    <a
+      class="mc-btn"
+      [href]="'mailto:' + profile.email + '?subject=Professional%20Opportunity'"
+      (click)="joined()"
+    >
+      Join Server
+    </a>
+
+
+    <!-- Copy email address -->
+
+    <button
+      type="button"
+      class="mc-btn"
+      (click)="copy()"
+    >
+      Copy Address
+    </button>
+
+
+    <!-- LinkedIn profile -->
+
+    <a
+      class="mc-btn"
+      [href]="profile.linkedin"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      LinkedIn
+    </a>
+
+
+    <!-- GitHub profile -->
+
+    <a
+      class="mc-btn"
+      [href]="profile.github"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      GitHub
+    </a>
+
+  </div>
+
+
+  <!-- Contact instructions -->
+
+  <p class="mp__hint sh">
+    “Join Server” opens your email client.
+    Based in {{ profile.location }}.
+  </p>
+
+  <p class="mp__availability">
+    Open to internships, professional opportunities
+    and innovative collaborations.
+  </p>
+
+</div>

@@ -1,0 +1,344 @@
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* =========================================
+   MINECRAFT BOOK
+========================================= */
+
+.book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 14px;
+  background: #6b3a1f;
+  border: 3px solid #000;
+  box-shadow:
+    inset 3px 3px 0 #8f5530,
+    inset -3px -3px 0 #3f2010,
+    8px 8px 0 rgba(0, 0, 0, 0.35);
+}
+
+.book__page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 400px;
+  padding: 26px 26px 20px;
+  background: #f4e9cc;
+  color: #2a1d0f;
+  box-shadow:
+    inset -6px 0 0 #e1d2ad,
+    inset 0 -3px 0 #d8c69c;
+}
+
+.book__page--right {
+  box-shadow:
+    inset 6px 0 0 #e1d2ad,
+    inset 0 -3px 0 #d8c69c;
+  border-left: 2px solid #c4b088;
+}
+
+.book__pager {
+  align-self: flex-end;
+  font-size: 15px;
+  color: #6b5a40;
+}
+
+.book__text {
+  margin-top: 16px;
+  font-size: 19px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.book__nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+/* =========================================
+   PIXEL NAVIGATION ARROWS
+========================================= */
+
+.book__arrow {
+  width: 36px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: #b5532a;
+  clip-path: polygon(
+    0 35%,
+    60% 35%,
+    60% 0,
+    100% 50%,
+    60% 100%,
+    60% 65%,
+    0 65%
+  );
+  cursor: pointer;
+}
+
+.book__arrow:hover,
+.book__arrow:focus-visible {
+  background: #ff8a3d;
+  outline: none;
+}
+
+.book__arrow--back {
+  transform: scaleX(-1);
+}
+
+.book__arrow:disabled {
+  visibility: hidden;
+}
+
+/* =========================================
+   EDUCATION AND LANGUAGES
+========================================= */
+
+.book__heading {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #7a2f14;
+}
+
+.book__heading:not(:first-child) {
+  margin-top: 22px;
+}
+
+.book__strong {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.book__muted {
+  color: #6b5a40;
+}
+
+.book__small {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #4a3a24;
+}
+
+.book__langs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 0;
+  border-bottom: 2px dotted #d2c19a;
+}
+
+.book__langs li span:last-child {
+  text-align: right;
+}
+
+/* =========================================
+   PLAYER STATISTICS
+========================================= */
+
+.stats__list {
+  display: grid;
+  gap: 8px;
+}
+
+.stats__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stats__slot {
+  flex-shrink: 0;
+}
+
+.stats__label {
+  flex: 1;
+  font-size: 17px;
+}
+
+.stats__value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2a2a2a;
+}
+
+/* =========================================
+   MINECRAFT EXPERIENCE BAR
+========================================= */
+
+.xp {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.xp__label {
+  font-size: 15px;
+}
+
+.xp__level {
+  margin-top: 4px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: #80ff20;
+  text-shadow:
+    2px 0 #000,
+    -2px 0 #000,
+    0 2px #000,
+    0 -2px #000;
+}
+
+.xp__bar {
+  position: relative;
+  display: flex;
+  height: 14px;
+  margin-top: 6px;
+  background: #1c1c1c;
+  border: 2px solid #000;
+}
+
+.xp__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(
+    #b5ff6a 0 30%,
+    #80ff20 30% 70%,
+    #4fae12 70%
+  );
+}
+
+.xp__tick {
+  position: relative;
+  flex: 1;
+  border-right: 2px solid rgba(0, 0, 0, 0.55);
+}
+
+.xp__tick:last-child {
+  border-right: 0;
+}
+
+.xp__caption {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+/* =========================================
+   DOWNLOAD CV
+========================================= */
+
+.cv-download {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 2px solid #8b8b8b;
+  text-align: center;
+}
+
+.cv-download__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 10px;
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 17px;
+  text-decoration: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.cv-download__button span {
+  font-size: 20px;
+}
+
+.cv-download__button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.cv-download__caption {
+  font-size: 13px;
+  color: #555555;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN - TABLETS
+========================================= */
+
+@media (max-width: 960px) {
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* =========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+
+  .about {
+    gap: 20px;
+  }
+
+  .book {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .book__page {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .book__page--right {
+    border-left: 0;
+    border-top: 2px solid #c4b088;
+  }
+
+  .book__text {
+    font-size: 17px;
+  }
+
+  .book__heading {
+    font-size: 16px;
+  }
+
+  .book__strong {
+    font-size: 17px;
+  }
+
+  .book__small {
+    font-size: 14px;
+  }
+
+  .stats__label {
+    font-size: 16px;
+  }
+
+  .stats__value {
+    font-size: 22px;
+  }
+
+  .cv-download__button {
+    font-size: 16px;
+  }
+
+}

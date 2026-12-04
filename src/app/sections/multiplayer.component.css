@@ -1,0 +1,266 @@
+
+/* =========================================
+   MULTIPLAYER CONTACT SECTION
+========================================= */
+
+.mp {
+  max-width: 760px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+/* =========================================
+   MULTIPLAYER TITLE
+========================================= */
+
+.mp__title {
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 24px;
+  color: #ffffff;
+}
+
+.mp__subtitle {
+  margin-bottom: 24px;
+  text-align: center;
+  font-size: 17px;
+  color: #c8c8c8;
+}
+
+/* =========================================
+   MINECRAFT SERVER LIST
+========================================= */
+
+.mp__list {
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  border-top: 2px solid #000;
+  border-bottom: 2px solid #000;
+}
+
+.server {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 8px;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.server:hover,
+.server:focus-visible {
+  border-color: #c0c0c0;
+  background: rgba(255, 255, 255, 0.04);
+  outline: none;
+}
+
+/* =========================================
+   MINECRAFT ALEX AVATAR
+========================================= */
+
+.server__icon {
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+/* =========================================
+   PERSONAL INFORMATION
+========================================= */
+
+.server__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.server__name {
+  font-size: 20px;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.server__motd {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   MINECRAFT SERVER STATUS
+========================================= */
+
+.server__status {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.server__players {
+  font-size: 15px;
+}
+
+.server__ping {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 14px;
+}
+
+.server__ping i {
+  width: 3px;
+  background: #55ff55;
+  box-shadow: 1px 1px 0 #153f15;
+}
+
+.server__ping i:nth-child(1) {
+  height: 3px;
+}
+
+.server__ping i:nth-child(2) {
+  height: 5px;
+}
+
+.server__ping i:nth-child(3) {
+  height: 8px;
+}
+
+.server__ping i:nth-child(4) {
+  height: 11px;
+}
+
+.server__ping i:nth-child(5) {
+  height: 14px;
+}
+
+/* =========================================
+   MULTIPLAYER BUTTONS
+========================================= */
+
+.mp__buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.mp__buttons .mc-btn {
+  min-width: 0;
+  text-align: center;
+  text-decoration: none;
+}
+
+.mp__buttons .mc-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   CONTACT INSTRUCTIONS
+========================================= */
+
+.mp__hint {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #c8c8c8;
+}
+
+.mp__availability {
+  margin-top: 18px;
+  padding: 14px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #a6db71;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid #35532b;
+  text-shadow: 2px 2px 0 #152510;
+}
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 720px) {
+
+  .mp__buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .server__icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .server__status {
+    display: none;
+  }
+
+  .mp__title {
+    font-size: 22px;
+  }
+
+  .mp__subtitle {
+    font-size: 16px;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 480px) {
+
+  .mp__list {
+    padding: 6px;
+  }
+
+  .server {
+    gap: 10px;
+    padding: 6px;
+  }
+
+  .server__name {
+    font-size: 18px;
+  }
+
+  .server__motd {
+    font-size: 14px;
+  }
+
+  .mp__buttons {
+    gap: 10px;
+  }
+
+  .mp__buttons .mc-btn {
+    font-size: 15px;
+  }
+
+  .mp__hint {
+    font-size: 13px;
+  }
+
+  .mp__availability {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .server {
+    transition: none;
+  }
+
+}

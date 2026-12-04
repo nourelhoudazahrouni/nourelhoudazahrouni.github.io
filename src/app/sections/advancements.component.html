@@ -1,0 +1,206 @@
+
+<!-- =========================================
+     CERTIFICATIONS AND LEADERSHIP
+========================================= -->
+
+<div class="adv">
+
+  <!-- Professional certifications -->
+
+  <div class="adv__certifications">
+
+    <h3 class="adv__heading">
+      Advancements Unlocked
+    </h3>
+
+    <p class="adv__count">
+      {{ certificationCount }} certifications unlocked
+    </p>
+
+    <ul class="adv__toasts">
+
+      @for (a of awards; track $index; let i = $index) {
+
+        <li
+          class="toast reveal--slide"
+          [class.toast--challenge]="a.tier === 'challenge'"
+          appReveal
+          [revealDelay]="i * 180"
+        >
+
+          <!-- Minecraft trophy -->
+
+          <span class="toast__frame">
+
+            <app-sprite
+              name="trophy"
+              [tint]="a.tier === 'challenge' ? '#ffd23f' : '#d0d0d0'"
+              [size]="40"
+            />
+
+          </span>
+
+
+          <!-- Certification information -->
+
+          <div class="toast__text">
+
+            <p class="toast__kind">
+              Certification Unlocked!
+            </p>
+
+            <p class="toast__place">
+              {{ a.place }}
+            </p>
+
+            <p class="toast__event">
+              {{ a.event }}
+            </p>
+
+            @if (a.project || a.year) {
+
+              <p class="toast__meta">
+
+                {{ a.project }}
+
+                @if (a.project && a.year) {
+                  ·
+                }
+
+                {{ a.year }}
+
+              </p>
+
+            }
+
+          </div>
+
+        </li>
+
+      }
+
+    </ul>
+
+  </div>
+
+
+  <!-- =========================================
+       LEADERSHIP AND COMMUNITY
+  ========================================= -->
+
+  <article
+    class="mc-panel guild"
+    appReveal
+    [revealDelay]="200"
+  >
+
+    <div class="guild__head">
+
+      <!-- Original Minecraft sprite -->
+
+      <span class="mc-slot guild__slot">
+
+        <app-sprite
+          name="robot"
+          [size]="40"
+        />
+
+      </span>
+
+
+      <!-- Club information -->
+
+      <div>
+
+        <p class="guild__meta">
+
+          Student Community
+
+          @if (leadership.period) {
+            · {{ leadership.period }}
+          }
+
+        </p>
+
+        <h3 class="guild__name">
+          {{ leadership.org }}
+        </h3>
+
+        <p class="guild__role">
+          {{ leadership.role }}
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- Club activities -->
+
+    <p class="guild__desc">
+
+      {{ leadership.description }}
+
+    </p>
+
+
+    <!-- Community skills -->
+
+    <p class="guild__skills-title">
+      Community Skills Unlocked
+    </p>
+
+    <ul class="chips">
+
+      <li class="mc-chip">
+        Teamwork
+      </li>
+
+      <li class="mc-chip">
+        Communication
+      </li>
+
+      <li class="mc-chip">
+        Event Organization
+      </li>
+
+      <li class="mc-chip">
+        Mentoring
+      </li>
+
+      <li class="mc-chip">
+        Collaboration
+      </li>
+
+    </ul>
+
+
+    <!-- Minecraft Alex player profile -->
+
+    <div class="guild__player">
+
+      <img
+        class="guild__avatar"
+        [src]="avatar"
+        alt="Minecraft player avatar"
+        width="48"
+        height="48"
+      />
+
+      <div>
+
+        <p class="guild__player-name">
+          Nour El Houda Zahrouni
+        </p>
+
+        <p class="guild__player-status">
+          Community Member
+        </p>
+
+      </div>
+
+    </div>
+
+  </article>
+
+</div>

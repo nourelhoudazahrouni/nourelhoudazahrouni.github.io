@@ -1,0 +1,136 @@
+
+<!-- Background music control -->
+
+<button
+  type="button"
+  class="mc-btn music-control"
+  (click)="toggleMusic()"
+  [attr.aria-pressed]="music.playing()"
+  [attr.aria-label]="music.playing() ? 'Pause music' : 'Play music'"
+  [title]="music.playing() ? 'Pause music' : 'Play music'"
+>
+  <span class="music-icon" aria-hidden="true">
+    {{ music.playing() ? '🔊' : '🔇' }}
+  </span>
+
+  <span>
+    Music: {{ music.playing() ? 'ON' : 'OFF' }}
+  </span>
+</button>
+
+
+<main>
+
+  <!-- Surface -->
+
+  <app-world />
+
+
+  <!-- About -->
+
+  <app-layer
+    layer="about"
+    kicker="Book & Quill"
+    heading="About the player"
+  >
+    <app-about />
+  </app-layer>
+
+
+  <!-- Experience -->
+
+  <app-layer
+    layer="experience"
+    kicker="Quest Log"
+    heading="Experience"
+    lead="Discover my professional experience in information systems, banking operations and digital transformation."
+  >
+    <app-quests />
+  </app-layer>
+
+
+  <!-- Projects -->
+
+  <app-layer
+    layer="projects"
+    kicker="Builds"
+    heading="Projects"
+    lead="Explore my projects in software development, mobile applications, business intelligence, data engineering and artificial intelligence."
+  >
+    <app-builds />
+  </app-layer>
+
+
+  <!-- Certifications and leadership -->
+
+  <app-layer
+    layer="awards"
+    kicker="Advancements"
+    heading="Certifications & leadership"
+    lead="Discover my certifications, continuous learning journey and involvement in student club activities."
+  >
+    <app-advancements />
+  </app-layer>
+
+
+  <!-- Skills -->
+
+  <app-layer
+    layer="skills"
+    kicker="Inventory"
+    heading="Skills"
+    lead="Explore my technical skills, programming languages, development tools and business information systems knowledge."
+  >
+    <app-inventory />
+  </app-layer>
+
+
+  <!-- Contact -->
+
+  <app-layer
+    layer="contact"
+    kicker="Multiplayer"
+    heading="Contact"
+    lead="Open to final-year internships, professional opportunities and innovative collaborations. The server is always open."
+  >
+    <app-multiplayer />
+  </app-layer>
+
+
+  <!-- Bedrock -->
+
+  <app-layer layer="bedrock">
+
+    <footer class="bedrock">
+
+      <p class="bedrock__title sh">
+        You hit bedrock.
+      </p>
+
+      <p class="sh">
+        Thanks for digging all the way down.
+      </p>
+
+      <button
+        type="button"
+        class="mc-btn"
+        (click)="respawn()"
+      >
+        Respawn at surface
+      </button>
+
+      <p class="bedrock__copy sh">
+        © {{ year }} {{ profile.name }}
+        · Minecraft-inspired interactive portfolio.
+      </p>
+
+    </footer>
+
+  </app-layer>
+
+</main>
+
+
+<!-- Minecraft HUD -->
+
+<app-hud />

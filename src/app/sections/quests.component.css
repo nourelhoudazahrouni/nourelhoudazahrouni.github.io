@@ -1,0 +1,217 @@
+/* =========================================
+   MINECRAFT QUEST LOG
+========================================= */
+
+.quests {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 24px;
+  min-width: 0;
+}
+
+/* =========================================
+   MINECART AND RAILS
+========================================= */
+
+.quests__rail {
+  position: relative;
+  background: var(--tex-rail) repeat-y center top / 48px;
+  image-rendering: pixelated;
+}
+
+.quests__cart {
+  position: absolute;
+  left: 8px;
+  transition: top 0.12s linear;
+}
+
+/* =========================================
+   EXPERIENCE CARDS
+========================================= */
+
+.quests__list {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.quest__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.quest__slot {
+  flex-shrink: 0;
+}
+
+.quest__titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.quest__role {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #2a2a2a;
+  overflow-wrap: anywhere;
+}
+
+.quest__company {
+  color: #00807f;
+  font-size: 17px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   QUEST STATUS
+========================================= */
+
+.quest__when {
+  text-align: right;
+  font-size: 15px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.quest__done {
+  color: #007a00;
+  font-weight: 600;
+}
+
+.quest__loc {
+  color: #6a6a6a;
+}
+
+/* =========================================
+   QUEST OBJECTIVES
+========================================= */
+
+.quest__objectives {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 2px solid #a0a0a0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #444444;
+}
+
+.quest__points {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 20px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #2f2f2f;
+}
+
+.quest__points li {
+  position: relative;
+  padding-left: 22px;
+  overflow-wrap: anywhere;
+}
+
+.quest__points li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  background: #3f3f3f;
+}
+
+/* =========================================
+   SKILLS UNLOCKED
+========================================= */
+
+.quest__reward {
+  margin-top: 18px;
+  margin-bottom: 10px;
+  padding-top: 14px;
+  border-top: 2px solid #a0a0a0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #007a00;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 720px) {
+
+  .quests {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .quests__rail {
+    display: none;
+  }
+
+  /* Corrected selector: quest__head, not quests__head */
+  .quest__head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .quest__titles {
+    flex: 1 1 calc(100% - 60px);
+  }
+
+  .quest__when {
+    width: 100%;
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .quest__role {
+    font-size: 20px;
+  }
+
+  .quest__company {
+    font-size: 16px;
+  }
+
+  .quest__points {
+    font-size: 16px;
+  }
+
+}
+
+@media (max-width: 400px) {
+
+  .quest__head {
+    gap: 8px;
+  }
+
+  .quest__role {
+    font-size: 18px;
+  }
+
+  .quest__objectives,
+  .quest__reward {
+    font-size: 16px;
+  }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .quests__cart {
+    transition: none;
+  }
+
+}
