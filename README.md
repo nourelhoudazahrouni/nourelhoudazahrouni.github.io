@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # Nour El Houda Zahrouni — Minecraft Portfolio
 
@@ -195,3 +196,7 @@ their respective copyright and licensing terms.
 
 Public deployment requires appropriate permission
 to reuse and distribute the original code and media.
+=======
+# nourelhoudazahrouni.github.io
+An immersive Minecraft-inspired portfolio showcasing my journey, projects, technical skills and achievements through an interactive pixel-art world.
+>>>>>>> 085784cb5cb394c554b9fea1267bd36f9cfa4665
